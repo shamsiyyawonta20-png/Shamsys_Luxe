@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shamsy's Luxe — Fine Jewelry, Cut by Hand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,ital@9..144,300..700,0..1&family=Work+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --obsidian:#0e0c0a;
+    --obsidian-2:#171310;
+    --ivory:#f6f1e7;
+    --ivory-dim:#e6ddc9;
+    --champagne:#c9a66b;
+    --champagne-light:#e6cf9e;
+    --garnet:#7a2430;
+    --emerald:#1f4438;
+    --stone:#a79c8c;
+    --line: rgba(201,166,107,0.25);
+    --radius: 2px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--obsidian);
+    color:var(--ivory);
+    font-family:'Work Sans', sans-serif;
+    font-weight:300;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:400;
+    letter-spacing:0.01em;
+    color:var(--ivory);
+  }
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.22em;
+    font-size:11px;
+    color:var(--champagne);
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+
+  /* ===== faceted gem, the signature mark ===== */
+  .gem{ display:block; }
+  .gem path{ transition: fill 0.4s ease, opacity 0.4s ease; }
+  .gem-sweep{
+    stroke:var(--champagne-light);
+    stroke-width:0.6;
+    fill:none;
+    opacity:0.55;
+  }
+
+  /* ===== nav ===== */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    padding:26px 0;
+    transition: background 0.4s ease, padding 0.4s ease, border-color 0.4s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.solid{
+    background:rgba(14,12,10,0.92);
+    backdrop-filter: blur(8px);
+    padding:16px 0;
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex; align-items:center; justify-content:space-between;}
+  .logo{
+    font-family:'Fraunces', serif;
+    font-size:20px;
+    letter-spacing:0.03em;
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo svg{width:20px; height:20px;}
+  .nav-links{display:flex; gap:40px; font-size:13px; letter-spacing:0.06em; text-transform:uppercase; font-family:'Space Mono', monospace;}
+  .nav-links a{opacity:0.75; transition:opacity 0.25s ease, color 0.25s ease; position:relative;}
+  .nav-links a:hover{opacity:1; color:var(--champagne-light);}
+  .nav-cta{
+    border:1px solid var(--champagne);
+    padding:9px 20px;
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    font-family:'Space Mono', monospace;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+  .nav-cta:hover{background:var(--champagne); color:var(--obsidian);}
+  .nav-toggle{display:none;}
+
+  /* ===== hero ===== */
+  .hero{
+    min-height:100svh;
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+    padding:140px 32px 80px;
+    text-align:center;
+    background:
+      radial-gradient(ellipse at 50% 20%, rgba(201,166,107,0.10), transparent 55%),
+      var(--obsidian);
+    overflow:hidden;
+  }
+  .hero-gem{
+    width:min(70vw, 460px);
+    margin:0 auto 12px;
+    animation: float 9s ease-in-out infinite;
+  }
+  @keyframes float{
+    0%,100%{ transform: translateY(0px) rotate(0deg); }
+    50%{ transform: translateY(-10px) rotate(1.2deg); }
+  }
+  .hero h1{
+    font-size: clamp(48px, 9vw, 108px);
+    line-height:0.98;
+    margin-top:-8px;
+  }
+  .hero h1 em{ font-style:italic; color:var(--champagne-light); }
+  .hero p.sub{
+    max-width:480px;
+    margin:22px auto 34px;
+    color:var(--stone);
+    font-size:16px;
+  }
+  .btn-row{display:flex; gap:18px; justify-content:center; flex-wrap:wrap;}
+  .btn{
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    padding:15px 30px;
+    border:1px solid var(--champagne);
+    transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+  }
+  .btn.solid{ background:var(--champagne); color:var(--obsidian); }
+  .btn.solid:hover{ background:var(--champagne-light); transform:translateY(-2px); }
+  .btn.ghost{ color:var(--ivory); }
+  .btn.ghost:hover{ background:rgba(201,166,107,0.12); transform:translateY(-2px); }
+
+  .scroll-cue{
+    position:absolute; bottom:28px; left:50%; transform:translateX(-50%);
+    font-family:'Space Mono', monospace; font-size:10px; letter-spacing:0.2em;
+    color:var(--stone); text-transform:uppercase;
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+  }
+  .scroll-cue::after{
+    content:''; width:1px; height:28px; background:linear-gradient(var(--champagne), transparent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{opacity:0.3;} 50%{opacity:1;} }
+
+  /* ===== divider ===== */
+  .divider{
+    display:flex; align-items:center; gap:18px;
+    max-width:1180px; margin:0 auto; padding:0 32px;
+  }
+  .divider .line{flex:1; height:1px; background:var(--line);}
+  .divider svg{width:14px; height:14px; flex-shrink:0;}
+
+  section{padding:120px 0;}
+
+  /* ===== philosophy ===== */
+  .philosophy{ text-align:center; }
+  .philosophy .wrap{ max-width:720px; }
+  .philosophy p.eyebrow{margin-bottom:22px;}
+  .philosophy h2{
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight:300;
+    font-style:italic;
+    line-height:1.4;
+    color:var(--ivory-dim);
+  }
+  .philosophy h2 .accent{ color:var(--champagne); font-style:normal; }
+
+  /* ===== collections ===== */
+  .collections .head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom:56px; gap:24px; flex-wrap:wrap;
+  }
+  .collections .head h2{ font-size:clamp(32px,4vw,48px); }
+  .collections .head p{ max-width:340px; color:var(--stone); font-size:14px; }
+
+  .coll-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .coll-card{
+    background:var(--obsidian);
+    padding:44px 26px 30px;
+    text-align:center;
+    transition: background 0.35s ease;
+    cursor:pointer;
+  }
+  .coll-card:hover{ background:var(--obsidian-2); }
+  .coll-card svg{width:56px; height:56px; margin:0 auto 22px;}
+  .coll-card h3{font-size:20px; font-weight:400; margin-bottom:6px;}
+  .coll-card .price{
+    font-family:'Space Mono', monospace; font-size:11px; letter-spacing:0.08em;
+    color:var(--champagne); text-transform:uppercase;
+  }
+
+  /* ===== signature feature ===== */
+  .feature{
+    display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;
+  }
+  .feature-gem{
+    display:flex; align-items:center; justify-content:center;
+    padding:40px;
+  }
+  .feature-gem svg{ width:100%; max-width:380px; }
+  .feature h2{ font-size:clamp(32px,4.2vw,52px); margin-bottom:24px; line-height:1.05; }
+  .feature p{ color:var(--stone); margin-bottom:16px; font-size:15px; max-width:420px; }
+  .feature .spec-list{ margin-top:28px; font-family:'Space Mono', monospace; font-size:12px; }
+  .spec-list div{
+    display:flex; justify-content:space-between; padding:10px 0;
+    border-bottom:1px solid var(--line); max-width:420px; color:var(--ivory-dim);
+  }
+  .spec-list span:last-child{ color:var(--champagne); }
+
+  /* ===== craft process ===== */
+  .craft{ background:var(--obsidian-2); }
+  .craft .head{ text-align:center; margin-bottom:70px; }
+  .craft .head h2{ font-size:clamp(32px,4vw,48px); }
+  .craft-steps{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+    position:relative;
+  }
+  .craft-steps::before{
+    content:''; position:absolute; top:15px; left:6%; right:6%; height:1px;
+    background:var(--line);
+  }
+  .step{ text-align:center; padding:0 20px; position:relative; }
+  .step .num{
+    width:30px; height:30px; border-radius:50%;
+    background:var(--obsidian-2); border:1px solid var(--champagne);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Mono', monospace; font-size:12px; color:var(--champagne);
+    margin:0 auto 26px; position:relative; z-index:2;
+  }
+  .step h3{ font-size:17px; font-weight:400; margin-bottom:10px; }
+  .step p{ color:var(--stone); font-size:13.5px; }
+
+  /* ===== testimonials ===== */
+  .testimonials .wrap{ text-align:center; max-width:760px; }
+  .quote{ font-family:'Fraunces', serif; font-style:italic; font-size:clamp(22px,3vw,30px); line-height:1.5; color:var(--ivory-dim); margin-bottom:26px; }
+  .quote-attr{ font-family:'Space Mono', monospace; font-size:11px; letter-spacing:0.1em; color:var(--champagne); text-transform:uppercase; }
+  .dots{ display:flex; gap:10px; justify-content:center; margin-top:40px; }
+  .dot{ width:6px; height:6px; border-radius:50%; background:var(--line); cursor:pointer; transition:background 0.3s ease; }
+  .dot.active{ background:var(--champagne); }
+
+  /* ===== visit / newsletter ===== */
+  .visit{ background:var(--obsidian-2); }
+  .visit-grid{ display:grid; grid-template-columns:1.1fr 1fr; gap:80px; }
+  .visit h2{ font-size:clamp(30px,4vw,46px); margin-bottom:18px; }
+  .visit p{ color:var(--stone); font-size:15px; margin-bottom:30px; max-width:420px; }
+  .info-row{ display:flex; gap:16px; margin-bottom:18px; font-size:14px; }
+  .info-row .k{ font-family:'Space Mono', monospace; font-size:11px; letter-spacing:0.08em; color:var(--champagne); text-transform:uppercase; width:90px; flex-shrink:0; padding-top:2px; }
+  .newsletter{ align-self:center; }
+  .newsletter h3{ font-size:22px; margin-bottom:10px; }
+  .newsletter p{ color:var(--stone); font-size:14px; margin-bottom:24px; }
+  .nform{ display:flex; border-bottom:1px solid var(--champagne); padding-bottom:12px; }
+  .nform input{
+    background:none; border:none; outline:none; color:var(--ivory);
+    font-family:'Work Sans', sans-serif; font-size:15px; flex:1;
+  }
+  .nform input::placeholder{ color:var(--stone); }
+  .nform button{
+    background:none; border:none; color:var(--champagne);
+    font-family:'Space Mono', monospace; font-size:12px; letter-spacing:0.08em;
+    text-transform:uppercase; cursor:pointer;
+  }
+  .nform button:hover{ color:var(--champagne-light); }
+  .form-note{ font-family:'Space Mono', monospace; font-size:11px; color:var(--stone); margin-top:12px; opacity:0; transition:opacity 0.3s ease; }
+  .form-note.show{ opacity:1; }
+
+  /* ===== footer ===== */
+  footer{ padding:60px 0 36px; }
+  .foot-top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:50px; flex-wrap:wrap; gap:24px; }
+  .foot-logo{ font-family:'Fraunces', serif; font-size:24px; display:flex; align-items:center; gap:12px; }
+  .foot-logo svg{ width:24px; height:24px; }
+  .foot-links{ display:flex; gap:34px; font-family:'Space Mono', monospace; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; }
+  .foot-links a{ opacity:0.7; transition:opacity 0.2s ease; }
+  .foot-links a:hover{ opacity:1; color:var(--champagne-light); }
+  .foot-bottom{
+    display:flex; justify-content:space-between; padding-top:26px; border-top:1px solid var(--line);
+    font-family:'Space Mono', monospace; font-size:11px; color:var(--stone); flex-wrap:wrap; gap:12px;
+  }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible, input:focus-visible, .coll-card:focus-visible{
+    outline:1px solid var(--champagne-light); outline-offset:4px;
+  }
+
+  /* ===== responsive ===== */
+  @media (max-width: 900px){
+    .coll-grid{ grid-template-columns:repeat(2,1fr); }
+    .feature{ grid-template-columns:1fr; gap:40px; }
+    .feature-gem{ order:-1; padding:0; }
+    .craft-steps{ grid-template-columns:repeat(2,1fr); row-gap:50px; }
+    .craft-steps::before{ display:none; }
+    .visit-grid{ grid-template-columns:1fr; gap:56px; }
+  }
+  @media (max-width: 640px){
+    .nav-links{
+      position:fixed; inset:0 0 0 auto; width:76%; height:100vh;
+      background:var(--obsidian-2); flex-direction:column; justify-content:center;
+      align-items:center; gap:32px; transform:translateX(100%);
+      transition:transform 0.4s ease; border-left:1px solid var(--line);
+    }
+    .nav-links.open{ transform:translateX(0); }
+    .nav-cta{ display:none; }
+    .nav-toggle{
+      display:block; background:none; border:none; color:var(--ivory);
+      font-family:'Space Mono', monospace; font-size:11px; letter-spacing:0.1em;
+      text-transform:uppercase; cursor:pointer; z-index:60; position:relative;
+    }
+    .coll-grid{ grid-template-columns:1fr; }
+    .craft-steps{ grid-template-columns:1fr; }
+    section{ padding:80px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header id="siteHeader">
+  <nav class="wrap">
+    <a href="#top" class="logo">
+      <svg viewBox="0 0 24 24"><polygon points="12,2 21,9 17,22 7,22 3,9" fill="none" stroke="#c9a66b" stroke-width="1"/><polygon points="12,2 21,9 12,13 3,9" fill="#c9a66b" opacity="0.35"/></svg>
+      Shamsy's&nbsp;Luxe
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#collections">Collections</a>
+      <a href="#craft">The Craft</a>
+      <a href="#testimonials">Stories</a>
+      <a href="#visit">Visit</a>
+    </div>
+    <a href="#visit" class="nav-cta">Book a Fitting</a>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div>
+    <svg class="hero-gem gem" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="100,10 150,55 178,90 148,190 52,190 22,90 50,55" fill="none" stroke="#c9a66b" stroke-width="1"/>
+      <polygon points="100,10 150,55 100,80 50,55" fill="#c9a66b" opacity="0.18"/>
+      <polygon points="150,55 178,90 148,190 100,80" fill="#e6cf9e" opacity="0.10"/>
+      <polygon points="50,55 22,90 52,190 100,80" fill="#c9a66b" opacity="0.13"/>
+      <polygon points="52,190 148,190 100,80" fill="#7a2430" opacity="0.14"/>
+      <line x1="100" y1="10" x2="100" y2="80" class="gem-sweep"/>
+      <line x1="150" y1="55" x2="100" y2="80" class="gem-sweep"/>
+      <line x1="50" y1="55" x2="100" y2="80" class="gem-sweep"/>
+      <line x1="22" y1="90" x2="178" y2="90" class="gem-sweep"/>
+      <line x1="52" y1="190" x2="100" y2="80" class="gem-sweep"/>
+      <line x1="148" y1="190" x2="100" y2="80" class="gem-sweep"/>
+    </svg>
+    <p class="eyebrow">Fine Jewelry &nbsp;·&nbsp; Accra</p>
+    <h1>Cut for the<br><em>way you catch light.</em></h1>
+    <p class="sub">Shamsy's Luxe designs and hand-sets fine jewelry in small batches — every stone chosen, every setting finished, by hand.</p>
+    <div class="btn-row">
+      <a href="#collections" class="btn solid">Explore the Collection</a>
+      <a href="#craft" class="btn ghost">Our Process</a>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</section>
+
+<div class="divider">
+  <div class="line"></div>
+  <svg viewBox="0 0 24 24"><polygon points="12,2 21,9 17,22 7,22 3,9" fill="none" stroke="#c9a66b" stroke-width="1"/></svg>
+  <div class="line"></div>
+</div>
+
+<!-- ============ PHILOSOPHY ============ -->
+<section class="philosophy">
+  <div class="wrap">
+    <p class="eyebrow">Our Approach</p>
+    <h2>We don't design jewelry to be looked at. <span class="accent">We design it to be worn</span> — through every ordinary Tuesday and every night that matters.</h2>
+  </div>
+</section>
+
+<!-- ============ COLLECTIONS ============ -->
+<section class="collections" id="collections">
+  <div class="wrap">
+    <div class="head">
+      <h2>Collections</h2>
+      <p>Four core lines, each built around one idea about how a piece should move with you.</p>
+    </div>
+    <div class="coll-grid">
+      <div class="coll-card" tabindex="0">
+        <svg viewBox="0 0 60 60"><circle cx="30" cy="38" r="16" fill="none" stroke="#c9a66b" stroke-width="1.4"/><polygon points="30,8 38,20 30,26 22,20" fill="#c9a66b" opacity="0.5"/><polygon points="30,8 38,20 30,20" fill="#e6cf9e"/></svg>
+        <h3>Rings</h3>
+        <p class="price">From GH₵ 2,400</p>
+      </div>
+      <div class="coll-card" tabindex="0">
+        <svg viewBox="0 0 60 60"><path d="M14,10 Q30,50 46,10" fill="none" stroke="#c9a66b" stroke-width="1.4"/><polygon points="30,44 37,52 30,58 23,52" fill="#c9a66b" opacity="0.55"/></svg>
+        <h3>Necklaces</h3>
+        <p class="price">From GH₵ 3,100</p>
+      </div>
+      <div class="coll-card" tabindex="0">
+        <svg viewBox="0 0 60 60"><path d="M22,14 Q30,10 38,14 L38,22 Q30,18 22,22 Z" fill="#c9a66b" opacity="0.4"/><polygon points="30,26 40,34 30,50 20,34" fill="none" stroke="#c9a66b" stroke-width="1.4"/></svg>
+        <h3>Earrings</h3>
+        <p class="price">From GH₵ 1,850</p>
+      </div>
+      <div class="coll-card" tabindex="0">
+        <svg viewBox="0 0 60 60"><path d="M12,30 Q30,14 48,30 Q30,46 12,30 Z" fill="none" stroke="#c9a66b" stroke-width="1.4"/><circle cx="30" cy="30" r="4" fill="#e6cf9e"/></svg>
+        <h3>Bracelets</h3>
+        <p class="price">From GH₵ 2,050</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SIGNATURE FEATURE ============ -->
+<section class="feature-section">
+  <div class="wrap feature">
+    <div>
+      <p class="eyebrow">Signature Cut</p>
+      <h2>The Shamsy Cut.</h2>
+      <p>A seven-facet crown of our own design, built to throw more light forward than a standard round brilliant — so the piece reads bright even in low, evening light.</p>
+      <p>Set as a solitaire or clustered as a halo, it's the detail regulars ask for by name.</p>
+      <div class="spec-list">
+        <div><span>Facets</span><span>57 + 7 crown</span></div>
+        <div><span>Setting</span><span>18k gold, hand-forged</span></div>
+        <div><span>Stones</span><span>Lab-grown &amp; natural</span></div>
+        <div><span>Lead time</span><span>2–3 weeks, made to order</span></div>
+      </div>
+    </div>
+    <div class="feature-gem">
+      <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="120,14 168,60 200,100 165,226 75,226 40,100 72,60" fill="none" stroke="#c9a66b" stroke-width="1"/>
+        <polygon points="120,14 168,60 120,95 72,60" fill="#c9a66b" opacity="0.22"/>
+        <polygon points="168,60 200,100 165,226 120,95" fill="#e6cf9e" opacity="0.12"/>
+        <polygon points="72,60 40,100 75,226 120,95" fill="#c9a66b" opacity="0.16"/>
+        <polygon points="75,226 165,226 120,95" fill="#7a2430" opacity="0.18"/>
+        <polygon points="75,226 165,226 120,95" fill="#1f4438" opacity="0.10"/>
+        <g class="gem-sweep">
+          <line x1="120" y1="14" x2="120" y2="95"/><line x1="168" y1="60" x2="120" y2="95"/>
+          <line x1="72" y1="60" x2="120" y2="95"/><line x1="40" y1="100" x2="200" y2="100"/>
+          <line x1="75" y1="226" x2="120" y2="95"/><line x1="165" y1="226" x2="120" y2="95"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <div class="line"></div>
+  <svg viewBox="0 0 24 24"><polygon points="12,2 21,9 17,22 7,22 3,9" fill="none" stroke="#c9a66b" stroke-width="1"/></svg>
+  <div class="line"></div>
+</div>
+
+<!-- ============ CRAFT PROCESS ============ -->
+<section class="craft" id="craft">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">How A Piece Is Made</p>
+      <h2>From rough stone to finished piece.</h2>
+    </div>
+    <div class="craft-steps">
+      <div class="step">
+        <div class="num">01</div>
+        <h3>Source</h3>
+        <p>Stones are selected in person, graded for cut and clarity before they ever reach the bench.</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h3>Cut</h3>
+        <p>Rough is faceted to the Shamsy Cut specification, optimizing for light return over raw carat weight.</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h3>Set</h3>
+        <p>Gold is hand-forged around the stone rather than cast — a slower method that holds tighter tolerances.</p>
+      </div>
+      <div class="step">
+        <div class="num">04</div>
+        <h3>Finish</h3>
+        <p>Every piece is polished, inspected under loupe, and paired with its own provenance card.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testimonials" id="testimonials">
+  <div class="wrap">
+    <p class="quote" id="quoteText">"I wear my Shamsy ring every single day and it still catches people's eye across a room. Worth every cedi."</p>
+    <p class="quote-attr" id="quoteAttr">— Adjoa B., Ring Collection</p>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<!-- ============ VISIT ============ -->
+<section class="visit" id="visit">
+  <div class="wrap visit-grid">
+    <div>
+      <p class="eyebrow">Visit The Studio</p>
+      <h2>Come see a piece before it's yours.</h2>
+      <p>Private fittings are by appointment. Walk-ins are always welcome for browsing and repairs.</p>
+      <div class="info-row"><span class="k">Studio</span><span>12 Cantonments Rd, Accra</span></div>
+      <div class="info-row"><span class="k">Hours</span><span>Tue–Sat, 10:00–18:00</span></div>
+      <div class="info-row"><span class="k">Fittings</span><span>By appointment — 24hr notice</span></div>
+      <div class="info-row"><span class="k">Contact</span><span>hello@shamsysluxe.com</span></div>
+    </div>
+    <div class="newsletter">
+      <h3>Join the list.</h3>
+      <p>New drops, restocks, and first access to limited Shamsy Cut pieces — a few times a month, never more.</p>
+      <form class="nform" id="nform">
+        <input type="email" placeholder="your@email.com" required aria-label="Email address">
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="form-note" id="formNote">Thank you — you're on the list.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-logo">
+        <svg viewBox="0 0 24 24"><polygon points="12,2 21,9 17,22 7,22 3,9" fill="none" stroke="#c9a66b" stroke-width="1"/><polygon points="12,2 21,9 12,13 3,9" fill="#c9a66b" opacity="0.35"/></svg>
+        Shamsy's&nbsp;Luxe
+      </div>
+      <div class="foot-links">
+        <a href="#collections">Collections</a>
+        <a href="#craft">The Craft</a>
+        <a href="#visit">Visit</a>
+        <a href="#top">Instagram</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Shamsy's Luxe. All pieces made to order in Accra.</span>
+      <span>Provenance &amp; care guide included with every piece.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // header solid-on-scroll
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('solid', window.scrollY > 40);
+  });
+
+  // mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open);
+    navToggle.textContent = open ? 'Close' : 'Menu';
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.textContent = 'Menu';
+    navToggle.setAttribute('aria-expanded', false);
+  }));
+
+  // testimonial rotator
+  const quotes = [
+    { text: "\u201CI wear my Shamsy ring every single day and it still catches people's eye across a room. Worth every cedi.\u201D", attr: "\u2014 Adjoa B., Ring Collection" },
+    { text: "\u201CThe fitting felt like a conversation, not a sales pitch. They talked me out of the bigger stone and I'm glad they did.\u201D", attr: "\u2014 Kwame T., Bracelet Collection" },
+    { text: "\u201CMy earrings arrived with a handwritten card explaining exactly where the stones came from. That kind of care is rare.\u201D", attr: "\u2014 Naomi F., Earring Collection" }
+  ];
+  const quoteText = document.getElementById('quoteText');
+  const quoteAttr = document.getElementById('quoteAttr');
+  const dotsWrap = document.getElementById('dots');
+  let qIndex = 0;
+  quotes.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', () => showQuote(i));
+    dotsWrap.appendChild(d);
+  });
+  function showQuote(i){
+    qIndex = i;
+    quoteText.textContent = quotes[i].text;
+    quoteAttr.textContent = quotes[i].attr;
+    [...dotsWrap.children].forEach((d, idx) => d.classList.toggle('active', idx === i));
+  }
+  setInterval(() => showQuote((qIndex + 1) % quotes.length), 6000);
+
+  // newsletter form (no backend — front-end acknowledgement only)
+  const nform = document.getElementById('nform');
+  const formNote = document.getElementById('formNote');
+  nform.addEventListener('submit', (e) => {
+    e.preventDefault();
+    formNote.classList.add('show');
+    nform.reset();
+  });
+</script>
+</body>
+</html>
